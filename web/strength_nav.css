@@ -1,0 +1,16 @@
+/* Movement selector shared by the original site and the two standing lifts. */
+.liftsbar{background:#0c382f;color:white}
+.liftsbar .inside{max-width:1590px;margin:auto;display:flex;align-items:center;gap:26px;padding:0 clamp(18px,3vw,50px);height:51px}
+.liftsbar b{font-size:15px;letter-spacing:.5px;white-space:nowrap}
+.liftsbar .inside div{display:flex;align-items:stretch;height:100%;gap:5px}
+.liftsbar a{display:flex;align-items:center;position:relative;gap:8px;padding:0 19px;background:transparent;color:#d4e2de;font-size:15px;text-decoration:none;border-radius:0;line-height:1}
+.liftsbar a[aria-current=page]{color:white;background:#204b42;font-weight:650}
+.liftsbar a[aria-current=page]:after{content:'';height:3px;position:absolute;bottom:0;background:#80edbe;left:12px;right:12px;border-radius:3px 3px 0 0}
+.liftsbar a:hover{background:#245549;color:#fff}
+.liftsbar a span{color:#a0c3b6;font-size:12px;font-weight:500;font-family:"Avenir Next","PingFang SC",sans-serif}
+.liftsbar a[aria-current=page] span{color:#a2f4cd}
+.liftsbar small{margin-left:auto;color:#c4d9d0;white-space:nowrap;font-size:.83rem!important}
+@media(max-width:980px){.liftsbar a{padding:0 13px}.liftsbar .inside{padding:0 20px;gap:12px}}
+@media(max-width:780px){.liftsbar small{display:none}.liftsbar .inside{padding:0 12px}}
+@media(max-width:580px){.liftsbar .inside{height:43px;justify-content:center;gap:0;padding:0 4px}.liftsbar b{display:none}.liftsbar .inside div{width:100%;justify-content:center;gap:2px}.liftsbar a{font-size:14px;padding:0 7px;flex:1;gap:5px}.liftsbar a:last-child{flex:1.4}}
+@media(max-width:366px){.liftsbar a span{display:none}.liftsbar a{padding:0 3px}}

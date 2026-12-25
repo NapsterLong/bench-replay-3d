@@ -1,5 +1,7 @@
 // Procedural geometry for the bench-press reconstructions. Units are metres; right-handed Y-up.
 import * as T from 'three'
+import {fileURLToPath} from 'node:url'
+export {paint,blob,rod,tube,box,section,add,head,fore,palm,upper,calf,foot,writeGLB}
 import {RoundedBoxGeometry} from 'three/addons/geometries/RoundedBoxGeometry.js'
 import {mergeGeometries,mergeVertices} from 'three/addons/utils/BufferGeometryUtils.js'
 import {readFileSync,writeFileSync,mkdirSync} from 'node:fs'
@@ -285,8 +287,9 @@ function makeScene(info){
  return {meshes,mats}
 }
 function writeGLB(info,scene){
- const doc={asset:{version:'2.0',generator:'Two-camera bench press study | local reconstruction'},scene:0,scenes:[{name:info.name,nodes:[]}],nodes:[],meshes:[],materials:[],accessors:[],bufferViews:[],buffers:[],animations:[]}
+ const doc={asset:{version:'2.0',generator:info.generator || 'Two-camera bench press study | local reconstruction'},scene:0,scenes:[{name:info.name,nodes:[]}],nodes:[],meshes:[],materials:[],accessors:[],bufferViews:[],buffers:[],animations:[]}
  doc.extras={units:'metres',fps:info.fps,frames:info.pose.length,view1StartSeconds:info.time,model:'Fitted human joints and rigid bar. Shape and rig are illustrative. Scale assumes 2.2 m bar.'}
+ if(info.coordSystem)Object.assign(doc.extras,info.coordSystem)
  const align4=v=>(v+3)&~3,parts=[]
  let length=0
  function store(arr,type,n,target,range=false){
@@ -309,7 +312,7 @@ function writeGLB(info,scene){
   const c=new T.Color(rgb).toArray()
   doc.materials.push({name:mat,pbrMetallicRoughness:{baseColorFactor:[...c,1],roughnessFactor,metallicFactor}})
  }
- const anim={name:info.name+' · 杠铃卧推',channels:[],samplers:[]}
+ const anim={name:info.name+(info.suffix || ' · 杠铃卧推'),channels:[],samplers:[]}
  const clock=store(Float32Array.from(info.pose,(_,i)=>i/info.fps),'SCALAR',1,null,true)
  for(const piece of scene.meshes){
   let {name,category,primitives,frames}=piece
@@ -346,6 +349,7 @@ function writeGLB(info,scene){
  buf.writeUInt32LE(jsLen,12);buf.write('JSON',16);bin.writeUInt32LE(length);bin.writeUInt32LE(0x004e4942,4)
  return Buffer.concat([buf,json,pad,bin,...parts])
 }
+if(process.argv[1] && resolve(process.argv[1])===fileURLToPath(import.meta.url)){
 const list=JSON.parse(readFileSync(base+'/cache/names.json','utf8'))
 const keys=process.argv.slice(2).length?process.argv.slice(2):Object.keys(list)
 for(let p of keys){
@@ -356,4 +360,5 @@ for(let p of keys){
  writeFileSync(path,data)
  writeFileSync(base+'/交付/资源/'+p+'-model.js','window.mountModel("'+p+'","'+data.toString('base64')+'");')
  console.log(info.name,data.length,info.pose.length,'samples')
+}
 }

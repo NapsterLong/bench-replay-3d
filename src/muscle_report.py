@@ -210,7 +210,7 @@ def searchable_pdf(source, destination):
     import unicodedata
     from pypdf import PdfReader, PdfWriter
     from pypdf.generic import DecodedStreamObject, NameObject
-    replacements = dict(zip('⻅⻆⻓⻬⻰','见角长齐龙'))
+    replacements = dict(zip('⻅⻆⻓⻬⻰⻚⻢⻣','见角长齐龙页马骨'))
 
     def regular_char(match):
         original = chr(int(match.group(2),16))
@@ -229,6 +229,20 @@ def searchable_pdf(source, destination):
             if '/ToUnicode' not in font or id(font) in seen:
                 continue
             seen.add(id(font))
+            # Normalize the y-inverted CJK Type 3 font boxes emitted by Chrome.
+            # Leave all character streams unchanged and include space at the origin.
+            if font.get('/Subtype')=='/Type3':
+                from pypdf.generic import RectangleObject
+                bounds=[tuple(map(float,font.get('/FontBBox',[0,0,0,0]))),(-1,-1,1,1)]
+                for glyph in font.get('/CharProcs',{}).values():
+                    tokens=glyph.get_object().get_data().splitlines()[0].split()
+                    if len(tokens)==7 and tokens[-1]==b'd1':
+                        bounds.append(tuple(map(float,tokens[2:6])))
+                x_coords=[v for b in bounds for v in (b[0],b[2])]
+                y_coords=[v for b in bounds for v in (b[1],b[3])]
+                font[NameObject('/FontBBox')]=RectangleObject([
+                    min(x_coords)-32,min(y_coords)-32,max(x_coords)+32,max(y_coords)+32
+                ])
             data=font['/ToUnicode'].get_object().get_data()
             corrected=re.sub(rb'(?mi)^(<[0-9a-f]+>[ \t]+)<(2[ef][0-9a-f]{2})>$',regular_char,data)
             if corrected!=data:

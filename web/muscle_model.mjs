@@ -3,12 +3,13 @@
 // scale channels switch review colors, including in offline third-party viewers.
 import * as T from 'three'
 import {readFileSync,writeFileSync} from 'node:fs'
-import {join} from 'node:path'
+import {join,resolve} from 'node:path'
+import {fileURLToPath} from 'node:url'
 import {verifyMotion} from './muscle_verify.mjs'
 import {validateBytes} from 'gltf-validator'
 const [temp,archive,out,...selected]=process.argv.slice(2)
 const read=(...p)=>readFileSync(join(...p)), json=(...p)=>JSON.parse(read(...p))
-const catalog=json(temp,'catalog.json')
+
 const PI=Math.PI, vec=p=>new T.Vector3(...p)
 const {sin,cos,abs,pow,sqrt,exp}=Math
 const clamp=(v,a=0,b=1)=>Math.min(b,Math.max(a,v))
@@ -83,11 +84,11 @@ function armPatch(h,c,which){
 }
 const groupNames=['Pectoralis_major','Anterior_deltoid','Triceps_brachii']
 const palettes=[['Unrated',0x9ca9b2],['Expected',0x16bf7a],['Review',0xf04b39]]
-function build(k,m,data){
- const orig=read(archive,'交付','模型',m.name+'.glb')
+export function addLayers(orig,k,m,data,custom=null){
+ const names=custom?.names||groupNames
  const len=orig.readUInt32LE(12)
  const doc=JSON.parse(orig.subarray(20,20+len))
- const poses=json(archive,'cache','mesh'+k+'.json').pose
+ const poses=custom?.poses||json(archive,'cache','mesh'+k+'.json').pose
  if(poses.length!==m.n||doc.extras.frames!==m.n)throw Error(k+' inconsistent frames')
  const first=poses[0].map(vec)
  const L=first[0].lerp(first[1],.5).distanceTo(first[6].lerp(first[7],.5))
@@ -124,14 +125,15 @@ function build(k,m,data){
  })-1)
  for(let side=0;side<=1;side++){
   const prefix=side?'Right':'Left',h=side?1:-1
-  for(let j=0;j<3;j++){
-   const parent=doc.nodes.find(n=>n.name===(j===0?'Torso':prefix+'_upper_arm'))
+  for(let j=0;j<names.length;j++){
+   const link=custom?custom.link(prefix,j):(j===0?'Torso':prefix+'_upper_arm')
+   const parent=doc.nodes.find(n=>n.name===link)
    parent.children??=[]
-   const root=prefix+'_'+groupNames[j]
-   const fn=j===0?pectoral(h,c,L):armPatch(h,c,j)
+   const root=prefix+'_'+names[j]
+   const fn=custom?custom.shape(side,j,L):(j===0?pectoral(h,c,L):armPatch(h,c,j))
    // The arm's angular direction is the second parameter. Tangents are reversed
    // on opposite sides, matching both outward normals with one mirrored surface.
-   const sample=a=>surface(fn,h,j===0?40:32,j===0?78:64,a)
+   const sample=a=>surface(fn,custom?custom.winding(side,j):h,j===0?40:32,j===0?78:64,a)
    const rest=sample(0),shortened=sample(1)
    const attr=(g,n)=>g.getAttribute(n).array
    const base={},delta={}
@@ -146,7 +148,7 @@ function build(k,m,data){
    const weightOutput=store(Float32Array.from(weights),1)
    const inputs=[]
    for(let f=0;f<m.n;f++)if(f===0||tags[f]!==tags[f-1])inputs.push(f)
-   const times=store(Float32Array.from(inputs,t=>Math.max(0,t-.001)/30),1,null,true)
+   const times=inputs.length<2?null:store(Float32Array.from(inputs,t=>Math.max(0,t-.001)/30),1,null,true)
    for(const state of new Set(tags)){
     const name=root+'_'+palettes[state][0]
     const mesh=doc.meshes.push({name,primitives:[{attributes:base,indices,material:mat[state],targets:[delta]}],
@@ -170,10 +172,12 @@ function build(k,m,data){
  binary.writeUInt32LE(size);binary.writeUInt32LE(0x004e4942,4)
  return Buffer.concat([header,raw,Buffer.alloc(dataLen-raw.length,32),binary,...buffer])
 }
+if(process.argv[1] && resolve(process.argv[1])===fileURLToPath(import.meta.url)){
+const catalog=json(temp,'catalog.json')
 let checks={}
 for(const k of (selected.length?selected:Object.keys(catalog.sets))){
  const m=catalog.sets[k],data=json(temp,k+'.json')
- const bin=build(k,m,data)
+ const bin=addLayers(read(archive,'交付','模型',m.name+'.glb'),k,m,data)
  const result=await validateBytes(new Uint8Array(bin),{maxIssues:100})
  const {numErrors:errors,numWarnings:warnings,messages}=result.issues
  const motion=await verifyMotion(read(archive,'交付','模型',m.name+'.glb'),bin,data)
@@ -184,3 +188,4 @@ for(const k of (selected.length?selected:Object.keys(catalog.sets))){
  writeFileSync(join(out,'模型',m.name+'_肌群.glb'),bin)
 }
 writeFileSync(join(temp,'glb-checks.json'),JSON.stringify(checks,null,2))
+}

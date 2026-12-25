@@ -1,0 +1,47 @@
+:root{--green:#047457}
+body.squat{--green:#076f57}
+#phaseEvidence{background:#eef5f1;border-radius:7px;color:#335549;padding:7px 9px;font-size:14px;margin:0 0 13px;letter-spacing:0}
+#coach .point{margin-bottom:15px}
+#map .metricTitle{padding:3px 5px}
+#map #musclelist button{padding:8px 5px;grid-template-columns:1.55fr 1fr 1fr}
+#map #musclelist b{font-size:15px}#map #musclelist small{font-size:12.5px}
+#map #musclelist .mcell small{font-size:12px}
+#scenarios button{font-size:14px}
+.sparks{height:228px}
+#traces .traceHead span{font-size:13px}
+#stagewrap #filmwrap .onfilm{padding:4px 6px;background:#18362ee0;border-radius:7px}
+body.squat #frame{aspect-ratio:5/4;width:min(100%,calc(125cqh - 125px))}
+#readouts div{font-size:13px}
+#readouts b{font-size:16px}
+#viewerFoot{display:flex;gap:9px;flex-wrap:wrap;align-items:center}
+#viewport{height:clamp(447px,52vh,720px)}
+#dial strong{white-space:nowrap}
+#detail{font-size:14px}
+#dbody .quick a{font-weight:560}
+#dbody .summarygroup button{width:45px}
+#player[aria-busy=true] ~ aside .panel{visibility:hidden}
+#player[aria-busy=true] ~ aside #band{visibility:hidden}
+#dbody .howrow span{line-height:1.7}
+#frame video{object-fit:contain}
+#reps button span{margin-right:0}
+#reps button{max-width:119px}
+#reps{position:relative}
+#plateControl[hidden]{display:none!important}
+#summary{font-size:.9rem}
+@media(max-width:1410px){#readouts div{flex-wrap:wrap;align-items:center;gap:4px}#readouts div span:first-child{width:100%;text-align:center}#readouts{padding:10px 0 13px}.topline .brandnote{display:none}.panel p,.panel .point p{font-size:1rem}}
+@media(max-width:1260px){#how span{display:none}.mast nav{gap:7px}.topline{gap:10px}.seg button{padding-inline:10px}#people button{min-width:62px}}
+@media(max-width:1120px){#export span{display:none}#export{width:35px;padding:0}.topline h1{font-size:19px}.mark{height:32px;width:32px}}
+@media(max-width:980px){#set{font-size:14px;padding-left:9px}#viewport{height:clamp(375px,54vh,510px)}.mast nav{gap:5px}#how{padding:0 6px}.brand{gap:6px}.topline h1{font-size:18px}}
+@media(max-width:860px){#summary{padding:0 9px}#summary svg{display:none} .mast .topline{gap:6px;padding-inline:12px}#readouts div{font-size:12px}#readouts b{font-size:15px}}
+@media(max-width:760px){#people button{min-width:55px;padding-inline:10px}#summary{font-size:13px}.topline h1{font-size:17px}.topline #set{font-size:13px}}
+@media(max-width:702px){.mast .topline{height:auto;flex-wrap:wrap;padding:10px 12px;gap:9px}.topline .switches{order:3;width:100%}.mast .switches #people,.mast .switches #people button{flex:1}.mast nav{margin-left:auto}}
+@media(max-width:660px){#viewport{height:clamp(334px,89vw,455px)}.squat #stagewrap[data-mode=compare] #frame{width:min(100%,125cqh)}body.squat #frame{width:min(100%,calc(125cqh - 98px))}.topline h1{font-size:18px}.topline .seg button,.topline #set{font-size:14px}#phaseEvidence{font-size:13px}#readouts b{font-size:14px}#readouts div{gap:2px;font-size:11.8px}.traceHead{flex-wrap:wrap}.squat #viewport:has(#stagewrap[data-mode=compare]){height:clamp(616px,146vw,760px)}.squat .wide #viewport:has(#stagewrap[data-mode=compare]){height:auto}.library a{max-width:100%;font-size:13px}.library small{width:auto;margin-left:0}#guide{display:none}}
+@media(max-width:388px){.mast .topline{padding-inline:9px;gap:5px;row-gap:8px}.mast .brand h1{font-size:16px}.mast .brand svg{width:27px;height:27px}#summary{padding:0 7px}.mast .seg button{min-width:48px}.topline #set{font-size:13px}.readouts .unit{display:none}#readouts b{font-size:13px} #readouts div{font-size:11px}}
+@media(max-width:341px){.mast .brand svg{display:none}.topline .select select{padding-right:21px}.topline .select svg{right:5px}.topline .switches{gap:4px}#readouts div:last-child{display:none}.brand h1{font-size:16px}}
+
+#nogl{pointer-events:auto;background:#fffffff2;border-radius:6px;padding:5px 9px}
+#nogl a{display:inline;color:var(--green);text-decoration:underline}
+.library{align-items:center}
+.library a{font-size:14px}
+#dbody .download{min-width:0}
+@media(max-width:390px){.library{display:grid;grid-template-columns:1fr 1fr}.library a{font-size:13px;padding-inline:3px}.library small{grid-column:1 / 3}}

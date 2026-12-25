@@ -1,0 +1,20 @@
+.rep{height:484px;padding-top:13px}
+.copy{font-size:13.2px;line-height:1.5;margin:5px 0;grid-template-columns:70px 1fr}
+.pics{grid-template-columns:1.778fr 1.5fr}
+.squat .pics{grid-template-columns:1.778fr 1.25fr}
+.pics img{height:auto;min-width:0}
+.rtitle{line-height:1.28}
+.rep .caption{margin:5px 0 7px}
+.testing .finding{padding:12px 0 7px}
+.testing td,.testing th{font-size:13.5px!important;padding:8px 7px!important}
+.last{margin-top:9px;border-top:1px solid #bccec6}
+.last td,.last th{font-size:13px!important;padding:7px!important}
+.last p{font-size:14px}
+.last table{margin-bottom:15px}
+.overview a{white-space:nowrap}
+section.hot .rtitle strong{color:#174939}
+#rules .methodcopy table td{font-size:12.6px}
+#rules .methodcopy td:nth-child(n+3){white-space:nowrap}
+#rules li{line-height:1.6}
+article header{font-size:16px}
+article header .end{font-size:12px}

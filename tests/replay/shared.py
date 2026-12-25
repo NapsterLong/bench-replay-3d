@@ -1,0 +1,69 @@
+from playwright.sync_api import sync_playwright, expect
+from pathlib import Path
+import os, json, sys
+
+code_root = Path(__file__).resolve().parents[2]
+W = Path(os.environ.get("LIFT_WORK", code_root.parent / "数据/运行/深蹲硬拉")).resolve()
+T = W / "tests"
+T.mkdir(parents=True, exist_ok=True)
+D = W / "cache"
+O = W / "交付"
+C = json.loads((O / "分析索引.json").read_text())
+errors = []
+
+
+def launch(a):
+    return a.chromium.launch(
+        channel="chrome",
+        headless=True,
+        args=["--enable-unsafe-swiftshader", "--disable-background-networking"],
+    )
+
+
+def check(p):
+    p.wait_for_function(
+        "()=>document.querySelector('#busy')?.hidden&&document.title.includes('第 ')", timeout=50000
+    )
+
+
+def sync(p):
+    p.wait_for_function(
+        """()=>{let v=document.querySelector('#video');return v.readyState>=2&&!v.seeking&&Math.abs(v.currentTime*30-document.querySelector('#seek').value)<.45}""",
+        timeout=29000,
+    )
+
+
+def capture(p, f):
+    p.wait_for_timeout(210)
+    p.screenshot(path=T / (f + ".png"), timeout=30000)
+
+
+def load(b, m, root="", w=1440, h=980, fragment="", mob=False):
+    p = b.new_page(viewport=dict(width=w, height=h), has_touch=mob, is_mobile=mob)
+
+    def err(s):
+        name = str(s)
+        if "GPU stall" not in name and not "favicon" in name:
+            print("browser", name[:240])
+            errors.append(name[:200])
+
+    p.on("console", lambda q: err(q.text) if q.type in ["warning", "error"] else None)
+    p.on("pageerror", err)
+    p.set_default_timeout(40000)
+    url = (
+        root.rstrip("/") + "/" + ("squat.html" if m == "s" else "deadlift.html")
+        if root
+        else (O / (C[m]["name"] + "_肌群分析.html")).as_uri()
+    )
+    response = p.goto(url + fragment, wait_until="domcontentloaded", timeout=65000)
+    if response and response.status >= 400:
+        raise RuntimeError(f"{response.status}: {p.title()}")
+    try:
+        check(p)
+    except Exception:
+        capture(p, "error")
+        print(p.title(), p.locator("body").inner_text()[:300])
+        raise
+    assert not p.locator("#nogl").is_visible()
+    print(p.title(), p.locator("#score").inner_text(), p.url[-15:], flush=True)
+    return p

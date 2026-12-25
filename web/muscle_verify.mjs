@@ -28,7 +28,7 @@ export async function verifyMotion(original,augmented,data){
  action.setLoop(T.LoopOnce,1);action.clampWhenFinished=true;action.play()
  const muscles=[]
  scene.traverse(o=>{if(o.userData.group==='muscle')muscles.push(o)})
- const n=data.state.length
+ const n=data.state.length,regions=data.state[0].length*2
  let on=0,review=0,neutral=0,maximum=0
  for(let f=0;f<n;f++){
   action.paused=false;action.enabled=true;mixer.setTime(Math.min(f/30,clip.duration-.000001))
@@ -45,9 +45,9 @@ export async function verifyMotion(original,augmented,data){
    else if(indicator===1)on++
    else neutral++
   }
-  equal(found.size,6,'Need both sides of the three regions @'+f)
+  equal(found.size,regions,'All paired muscle surfaces required @'+f)
  }
- equal(on+review+neutral,n*6,'Overlapping muscle meshes')
+ equal(on+review+neutral,n*regions,'Overlapping muscle meshes')
  mixer.stopAllAction();mixer.uncacheRoot(scene)
  scene.traverse(o=>{if(o.isMesh){o.geometry.dispose();o.material.dispose()}})
  return {expected:on,review,neutral,maxWeightDelta:maximum}

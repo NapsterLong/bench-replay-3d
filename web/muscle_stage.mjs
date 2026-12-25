@@ -6,9 +6,11 @@ import {ctxFor} from './stage.mjs'
 const V=(...v)=>new T.Vector3(...v), $=id=>document.getElementById(id)
 const vec=p=>V(...p)
 const colors=['#87959d','#04b57b','#f14e39']
-const labels=['胸大肌','三角肌前束','肱三头肌']
+const benchLabels=['胸大肌','三角肌前束','肱三头肌']
 const clamp=(v,a,b)=>Math.max(a,Math.min(b,v))
-export function stage(){
+export function stage(options={}){
+ const lift=!!options.lift,labels=options.labels||benchLabels
+ const maxSignal=options.maxSignal||[1.16,.9,.54]
  const root=$('render'),gl=$('gl'),overlay=$('leaders')
  const scene=new T.Scene(), cam=new T.PerspectiveCamera(24,1,.035,60)
  const loader=new GLTFLoader()
@@ -57,7 +59,7 @@ export function stage(){
     const a=ids[j],b=ids[j+1],c=ids[j+2]
     const x=Math.abs((pos.getX(a)+pos.getX(b)+pos.getX(c))/3)
     const y=(pos.getY(a)+pos.getY(b)+pos.getY(c))/3
-    const type=equipment==='rack'?(x>.49 || y>.535?'post':'bench'):
+    const type=lift?(equipment==='rack'?'platform':(['plateBlack','plateGreen'].includes(obj.material.name)||x>.68&&x<.785&&['metalrim','bevel','dark','rubber','frame2'].includes(obj.material.name)?'disk':'rod')):equipment==='rack'?(x>.49 || y>.535?'post':'bench'):
        (x>.674&&x<.774&&['brushed','bevel','bolts','plate','barline'].includes(obj.material.name)?'disk':'rod')
     if(!partitions.has(type))partitions.set(type,[])
     partitions.get(type).push(a,b,c)
@@ -77,7 +79,7 @@ export function stage(){
   for(const obj of devices){
    const kind=obj.userData.equipment
    obj.visible=kind!=='disk'||$('plates').checked
-   const opacity=!soft?1:kind==='post'?.13:kind==='rod'?.62:
+   const opacity=lift?(soft&&mode==='side'&&kind==='disk'?.07:soft&&mode==='side'&&kind==='rod'?.38:soft&&mode==='close'&&kind==='disk'?.49:1):!soft?1:kind==='post'?.13:kind==='rod'?.62:
                  kind==='disk'?(mode==='side'?.10:.60):1
    const mat=obj.material,trans=opacity<1
    if(mat.transparent!==trans){
@@ -117,23 +119,44 @@ export function stage(){
   return null
  }
  function preset(v='close'){
-  const mode={
+  const mode=(lift?{
+   close:[[1.06,.355,-.76],1.85,1.83,[0,.83,0]],
+   body:[[.84,.31,.98],2.52,2.89,[0,.97,0]],
+   side:[[1,.012,.001],2.26,1.45,[0,.94,0]],
+   foot:[[0,.095,1],2.38,2.68,[0,.93,0]],
+   top:[[.001,1,.0001],1.85,2.80,[0,.85,0]],
+   rear:[[.012,.12,-1],2.38,2.68,[0,.93,0]]
+  }:{
    close:[[.32,.88,-.65],1.00,1.42,[0,.753,-.20]],
    body:[[.61,.48,-.82],2.06,2.75,[0,.64,-.415]],
    side:[[1,.08,-.003],1.25,1.85,[0,.735,-.35]],
    foot:[[0,.175,-1],1.26,1.68,[0,.73,-.25]],
    top:[[.00001,1,-.0001],1.25,1.77,[0,.68,-.218]],
    rear:[[-.59,.425,.76],1.11,1.64,[0,.73,-.19]]
-  }[v]
+  })[v]
   if(!mode)return
   view=v;fitted=true;lock=true
   const [a,h,w,c]=mode
-  controls.target.copy(V(...c)).add(V(origin.x,origin.y-.64,origin.z+.195))
+  controls.target.copy(V(...c))
+  if(!lift)controls.target.add(V(origin.x,origin.y-.64,origin.z+.195))
   const dist=Math.max(h,w/cam.aspect)/2/Math.tan(cam.fov*Math.PI/360)
   cam.position.copy(controls.target).addScaledVector(V(...a).normalize(),dist)
   controls.update();lock=false
+  follow()
   $('view').value=v
   paint()
+ }
+ function follow(){
+  if(!lift||!d||!fitted||view!=='close')return
+  // Follow the figure only in the close preset. Fixed views are available for comparing paths.
+  const p=d.pts[f],crown=Math.max(p[14][1]/1000+.121,p[15][1]/1000+.23)
+  const unit=Math.max(1.55,crown+.54,(cam.aspect<1.24?1.64:2.13)/cam.aspect)
+  const distance=unit/2/Math.tan(cam.fov*Math.PI/360)
+  const center=p[14][2]*.00015
+  lock=true
+  controls.target.set(0,crown*.485,center)
+  cam.position.copy(controls.target).addScaledVector(V(1,.32,-.72).normalize(),distance)
+  controls.update();lock=false
  }
  function resize(){
   const w=root.clientWidth,h=root.clientHeight
@@ -159,12 +182,19 @@ export function stage(){
   if(!renderer){
    for(let s=0;s<2;s++){
     const p=(a,b,x)=>pp[a].map((v,i)=>v+(pp[b][i]-v)*x)
+    if(lift){
+     overlayLine(c,[p(s,6+s,.2),pp[s+6]],colors[states[3][s]],7)
+     overlayLine(c,[pp[s+6],p(6+s,8+s,.22)],colors[states[0][s]],14)
+     overlayLine(c,[p(6+s,8+s,.22),pp[s+8]],colors[states[1][s]],11)
+     overlayLine(c,[p(6+s,8+s,.24),pp[s+8]],colors[states[2][s]],5)
+     continue
+    }
     overlayLine(c,[p(s,1-s,.45),pp[s]],colors[states[0][s]],13)
     overlayLine(c,[pp[s],p(s,2+s,.30)],colors[states[1][s]],12)
     overlayLine(c,[p(s,2+s,.35),pp[s+2]],colors[states[2][s]],11)
    }
   }
-  for(let i of [0,1,2,3,4,5,12,13,15]){
+  for(let i of [0,1,2,3,4,5,6,7,8,9,10,11,12,13,15]){
    c.beginPath();c.arc(...pp[i],3.8,0,2*Math.PI)
    c.fillStyle='#fff';c.fill();c.lineWidth=2;c.strokeStyle='#254a4a';c.stroke()
   }
@@ -174,16 +204,16 @@ export function stage(){
   const compact=w<610
   const bump=compact?10.8:12.5,boxH=compact?23:27
   const bySide=[[],[]]
-  for(let j=0;j<3;j++){
+  for(let j=0;j<labels.length;j++){
    if(selected>=0 && j!==selected)continue
    // Pick the face-on muscle and prefer one that has a review flag.
    let candidates=points.filter(p=>p.region===j&&p.x>16&&p.x<w-16&&p.y>45&&p.y<h-45)
    if(!candidates.length)continue
-   const sign=j===0?-1:1
+   const sign=lift?[1,1,-1,-1][j]:(j===0?-1:1)
    const rank=p=>(p.status===2?10000:0)+sign*p.x-p.dist*40+p.score*58
    candidates.sort((a,b)=>rank(b)-rank(a))
-   const p=candidates[0],side=(p.x<w*.5)?0:1
-   const dy=j===0?32:j===1?-46:42
+   const p=candidates[0],side=lift?(sign<0?0:1):(p.x<w*.5)?0:1
+   const dy=lift?[-33,53,35,-36][j]:j===0?32:j===1?-46:42
    bySide[side].push({...p,cy:clamp(p.y+dy,72,h-65),title:(p.status===2&&p.one?(p.side===0?'左':'右')+' · ':'')+labels[j]})
   }
   for(let i=0;i<2;i++){
@@ -229,7 +259,7 @@ export function stage(){
     obj.visible=show && tag===states[j][s] && (selected<0 || selected===j)
     if(!obj.visible)continue
     const moment=d.moments[scenario][f][j][s]
-    const scale=clamp(moment/[1.16,.9,.54][j],0,1)
+    const scale=clamp(moment/maxSignal[j],0,1)
     const col=obj.material.color
     if(tag===0 || moment<0&&tag===1)col.set(0x94a5ab)
     else if(tag===2)col.set(0xd63321).lerp(zColor.set(0xff674b),scale)
@@ -303,6 +333,7 @@ export function stage(){
  }
  function show(frame,r){
   f=frame;rep=r
+  follow()
   if(action){
    action.paused=false;action.enabled=true
    mixer.setTime(Math.min(f/30,action.getClip().duration-.000001))

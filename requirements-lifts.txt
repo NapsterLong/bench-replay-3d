@@ -1,0 +1,3 @@
+-r requirements.txt
+-r requirements-media.txt
+onnxruntime==1.28.0
