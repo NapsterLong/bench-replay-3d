@@ -1,0 +1,34 @@
+[hidden]{display:none!important}
+#loading,#retry{z-index:2}
+#loading{left:50%;width:auto;max-width:90%;transform:translate(-50%,-50%);padding:.6em 1em;border-radius:8px;background:#ffffffdb;color:#243f3f}
+#retry{position:absolute;top:60%;left:50%;transform:translateX(-50%);background:#067c75;color:#fff;padding:.48rem 1rem;border-radius:6px}
+.film{isolation:isolate}.switchview{display:flex;align-items:center;gap:1rem;align-self:stretch}
+.sidehead{align-self:stretch}.switchview button{padding:.15em .05em 0;position:relative;font-weight:530;font-size:1.03em;white-space:nowrap}
+.switchview button[aria-pressed=true]{color:var(--accent);font-weight:650}
+.switchview button[aria-pressed=true]:after{position:absolute;content:'';height:2.4px;background:currentColor;bottom:0;left:0;right:0;border-radius:4px}
+.switchview button:not([aria-pressed=true]){color:var(--mute)}
+#compare:has(#paths[aria-pressed=true]) .film{width:100%;height:100%;aspect-ratio:auto}
+#compare:has(#paths[aria-pressed=true]) .film:before,
+#compare:has(#paths[aria-pressed=true]) .film :not(#pathplot),
+#compare:has(#paths[aria-pressed=true]) .sidehead label{display:none}
+#pathplot{display:block;position:absolute;inset:0;width:100%;height:100%}
+#pathsel{font-size:.9em;color:var(--accent);white-space:nowrap;font-weight:560}
+#viewer.busy #render,#viewer.busy #skeleton{opacity:.3}
+.choices .sel select{min-width:7.4em}
+#notice:empty{display:none}.charttop a{margin-left:auto}
+.buttons .sel select{font-size:1em}
+#reps button{min-height:32px}
+footer{font-size:max(.77em,12px)}
+@media(max-width:1240px){.buttons{gap:.65em}#reps{gap:5px}#reps button{min-width:2em}}
+@media(max-width:1080px){
+ .buttons{gap:6px}#reps{gap:4px}#reps button{min-width:1.84em}#timer{font-size:14px}.switchview{gap:.75rem}.switchview button{font-size:15px}.switch{font-size:14px}.tools{font-size:14px}
+}
+@media(max-width:950px){
+ .control{justify-content:center}.control .buttons{width:100%;justify-content:center;gap:16px}#reps button{min-width:2.35em}#reps{width:100%;justify-content:center;gap:7px}.tools span,.tools em{display:none}.tools{gap:12px}.tools a{min-height:35px;min-width:32px}.choices .sel select{min-width:auto}.layers{font-size:14px}.choice button,.choices .sel select{font-size:16px}.choice button{min-width:72px}
+}
+@media(max-width:780px) and (min-width:681px){.switchview{gap:.4rem}.switchview button,.switch,#pathsel{font-size:13px}#viewer,#compare{height:335px}.numbers strong{font-size:21px}.numbers span{font-size:14px}.layers{font-size:13px}}
+@media(max-width:680px){
+ html{font-size:16px}.layers{font-size:14px;gap:12px;padding:6px 8px}.presets button{font-size:14px;min-width:3.9em;height:34px}h1{font-size:18px}.tools{gap:2px}.tools svg{width:20px;height:20px}.tools a{margin-left:0}.control .buttons{gap:2px;justify-content:space-between}.buttons .sel select{font-size:14px;min-width:4.8em;padding:0 1.32em 0 .45em}.buttons .iconbtn{width:30px;height:37px}.buttons #play{width:38px;height:38px}.buttons em{display:none}.buttons svg{width:20px}#timer{font-size:13px}#reps{gap:4px}#reps button{font-size:14px;min-width:0;padding:.2em 1px;height:36px}#reps button:first-of-type{min-width:2.8em}.metric{font-size:15px}.charttop #legend,.charttop a{font-size:12px}.charttop a{margin-left:auto}.switchview button{font-size:16px}.switch{font-size:14px}#compare:has(#paths[aria-pressed=true]){grid-template-rows:44px max(234px,60vw) 82px}.tools span{display:none}#notice:not(:empty){order:2}
+}
+@media(max-width:375px){#timer{font-size:12px}.buttons .sel select{min-width:4em;font-size:12px}.layers{gap:8px;font-size:13px}.presets button{min-width:3.6em}#reps button{font-size:13px}#reps{gap:2px;padding-right:0}.control{padding-right:0}.metric{font-size:14px}#compare{padding-inline:6px}}
+@media(max-width:330px){.layers{font-size:12px}.buttons .sel select{font-size:12px}.buttons .iconbtn{width:26px}.buttons #play{width:34px;height:34px}.switchview button{font-size:14px}.switchview{gap:8px}.switch{font-size:13px}}

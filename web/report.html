@@ -1,0 +1,127 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>双机位卧推重建 · 方法与逐次对照</title>
+<style>
+*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:#faf9f8;color:#24282e;font:16px/1.74 -apple-system,BlinkMacSystemFont,"PingFang SC","Microsoft YaHei",sans-serif;font-variant-numeric:tabular-nums;--line:#d9dedc;--teal:#006f69;--muted:#586269}
+a{color:var(--teal);text-underline-offset:.21em;text-decoration-color:#85b8b4}a:hover{color:#00564f}h1,h2,h3{font-weight:650;line-height:1.26;letter-spacing:-.02em}h1{margin:.5em 0 .45em;font-size:clamp(29px,4vw,44px)}h2{font-size:clamp(23px,3vw,30px);margin:0 0 .78em}h3{font-size:20px;margin:1.5em 0 .45em}p{margin:.45em 0 .9em}main,nav{width:min(1100px,92%);margin:auto}nav{display:flex;gap:22px;flex-wrap:wrap;padding:19px 0;border-bottom:1px solid var(--line);align-items:center;font-size:15px}nav a{text-decoration:none}nav a:first-child{margin-right:auto;font-weight:620}section{padding:34px 0 37px;border-bottom:1px solid var(--line);scroll-margin-top:0}#intro{padding-top:25px}.big{font-size:1.14em;line-height:1.7;max-width:1060px}.small,small{font-size:14px;color:var(--muted)}.links{display:flex;flex-wrap:wrap;gap:10px 25px;align-items:center}.btn{border:1px solid var(--teal);font-weight:540;padding:7px 17px;border-radius:7px;text-decoration:none;color:var(--teal)}.primary{color:white;background:var(--teal)}.primary:hover{background:#005950;color:white}.accent{color:var(--teal)}.twrap{overflow:auto}table{width:100%;border-collapse:collapse;white-space:nowrap;font-size:15px;line-height:1.55}th,td{padding:10px 12px;border-bottom:1px solid #e0e2e2;text-align:right}th{font-size:14px;font-weight:560;color:var(--muted);background:#f1f3f2}td:first-child,th:first-child{text-align:left}#files td:last-child,#files th:last-child{text-align:center}table a{margin:0 5px}.focus{color:var(--teal);font-weight:620;background:#e9f4f2}#files th{white-space:normal}code{font-size:13px;color:#116e69}ol{padding-left:1.5em;margin-top:.65em}li{margin:0 0 .7em;padding-left:.2em}
+.work{display:grid;grid-template-columns:1.05fr 1.1fr;gap:26px;align-items:start}
+#controls{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin:12px 0 19px}
+button,select{font:inherit;font-size:15px;line-height:1.5;color:inherit;border:1px solid #bfc4c5;border-radius:6px;background:transparent;padding:6px 14px;cursor:pointer}
+button:hover,select:hover{border-color:var(--teal);color:var(--teal)}#choose{min-width:125px;background:#fff}#which{display:flex;gap:5px;flex-wrap:wrap}#which button{min-width:36px;padding-inline:6px}button[aria-pressed=true]{color:#fff;background:var(--teal);border-color:var(--teal)}td button{font-size:14px;padding:3px 11px}.focus td button{color:white;border-color:var(--teal);background:var(--teal)}
+#paths{display:block;width:100%;height:346px}#profile{background:#f1f4f3;padding:14px 17px 16px;border-radius:10px}#cap{display:flex;align-items:center;justify-content:space-between;gap:14px;flex-wrap:wrap}#cap b{font-size:17px}#legend{display:flex;justify-content:center;gap:25px;font-size:14px;color:#425057}#legend span:before{display:inline-block;content:'';height:0;vertical-align:middle;border-top:3px solid var(--teal);width:19px;margin-right:8px}#legend span:last-child:before{border-top:2px dashed #93a09f}
+#rows td,#rows th{padding:8px 9px}#rows td:last-child{padding-left:10px}
+#insight{color:#1e4d48;margin-bottom:0}.attention{display:block;margin:16px 0 0;border-left:3px solid #d88c3d;background:#fff4e7;padding:10px 16px;color:#5d3e1d;font-size:15px}#review{display:flex;gap:10px;flex-direction:column;margin-top:12px}.note{font-size:15px;background:#eff3f2;border-left:3px solid #258980;padding:13px 17px;margin:1.25em 0 .5em}.note strong,.attention b{margin-right:7px}#sources{padding-bottom:50px}details{margin-top:1.2em}summary{color:var(--teal);cursor:pointer}td .light{color:#696f72}footer{padding:24px 0 50px}
+@media(max-width:970px){.work{grid-template-columns:1fr;gap:18px}#paths{height:310px}#rows td,#rows th{padding:8px 6px}.links{gap:12px}nav{gap:13px}main,nav{width:92%}}
+@media(max-width:580px){nav a:first-child{width:100%}body{font-size:15px}section{padding:25px 0}table{font-size:14px}#profile{padding:12px 9px}#paths{height:284px}#which button{font-size:13px;min-width:29px;padding:6px 3px}th,td{padding:9px 10px}#currentTitle{font-size:16px}#cap a{font-size:14px}}
+@media print{body{background:white;font-size:11pt}nav,footer,.links,.btn{display:none}section{padding:16px 0}th,td{padding:4px 6px}table{font-size:9pt}#files th{font-size:9pt}a{text-decoration:none}#paths{height:260px}table,h3,h2{break-inside:avoid}h2,h3{break-after:avoid}}
+</style></head>
+<body>
+<nav><a href="../打开回放.html">← 返回三维回放</a><a href="#group">逐次对照</a><a href="#files">10 组文件</a><a href="#methods">重建方法</a><a href="#tests">误差与验证</a><a href="#limits">使用边界</a></nav>
+<main>
+<section id="intro">
+<h1>双机位卧推重建</h1>
+<p class="big">@@TRAINER_A@@和@@TRAINER_B@@各 5 组，共 68 次下放与推起。每组都可旋转、慢放，或定格在最低点，观察双臂与杠铃的相对位置。</p>
+<p>最终采用<strong>逐组相机标定、时差校正、刚性杠铃跟踪和人体逆运动学联合拟合</strong>。适合复盘杠铃路径、节奏和较大的动作变化。脚、肩、肘受遮挡时更依赖模型，几度的左右差距需要结合原片判断。</p>
+<div class="links"><a class="btn primary" href="../打开回放.html#z3">播放@@TRAINER_A@@第 3 组</a><a class="btn" href="../十组动作预览.mp4">看 45 秒预览</a><a href="../数据/68次重复.csv" download>导出 68 次重复</a><a href="../数据/10组汇总.csv" download>导出 10 组汇总</a></div>
+</section>
+<section id="group">
+<h2>同组里，哪一次的路径不同？</h2>
+<p>选择训练者和组别，再点次数。图中青线是本次杠铃中心从高点下放、再推回高点的侧面投影。灰线保留同组其他次数的路径。各图使用同一坐标范围。</p>
+<div id="controls"><select id="choose" aria-label="选择组别"></select><div id="which" aria-label="选择次数"></div></div>
+<div class="work">
+<div id="profile"><div id="cap"><b id="currentTitle"></b><a id="modelAt" href="../打开回放.html#z3-1">查看三维最低点 ↗</a></div>
+<canvas id="paths" role="img" aria-label="本次与同组其他重复的杠铃侧面路径"></canvas><div id="legend"><span>本次</span><span>同组其他次</span></div><p id="insight"></p></div>
+<div><div class="twrap"><table id="rows"><thead><tr><th>次数</th><th>下放 s</th><th>推起 s</th><th>行程 cm</th><th>左肘 °</th><th>右肘 °</th></tr></thead><tbody id="repRows"></tbody></table></div>
+<p class="small">肘角取杠铃最低点。行程取前一高点到最低点的高度差。下放与推起时间包含两相邻极值间的停顿。图中横坐标以挂钩所在平面为零，向头侧为正，所有长度均按假定杆长换算。</p><div id="review" aria-live="polite"></div></div></div>
+@@CASE_NOTE@@
+</section>
+<section id="files"><h2>10 组完整文件</h2>
+@@DATA_SUMMARY@@
+<div class="twrap"><table><thead><tr><th>人 / 组</th><th>次数</th><th>视角 1 原片区间 s</th><th>视角 2 减视角 1 s</th><th>握距估计 cm</th><th>行程中位数 cm</th><th>查看或下载</th></tr></thead><tbody id="fileRows">@@FILES@@</tbody></table></div>
+<p class="small">视角 2 时间 ≈ 视角 1 时间 + 表中时差。原片区间最后一项为末帧时刻。为保证离线同步，两个机位按最近显示时间取帧并合成无声画面。视频保留原本的背景和路人，分享前可优先选不带原片的 GLB 或三视图视频。</p>
+<h3>如何检查一次动作</h3>
+<ol><li>点「三维」进入该组。拖动旋转、滚轮缩放。单击次数播放一遍，双击次数停在最低点。空格播放或暂停，左右键逐帧。双击画面回到初始视角。</li>
+<li>勾选「叠加关节」核对两路实拍。橙色是训练者左侧，青色是右侧。关闭「人体」可只看完整关节连线。关闭「器械」会隐藏卧推凳与架子，保留杠铃。</li>
+<li>点「杠铃高度」可切换肘角、前臂与竖直方向夹角或杠铃前后位置。拖动曲线定位帧。曲线底部的橙色区段提示遮挡或跟踪问题。无橙色标记也可能有部分关节不可见。</li>
+<li>若浏览器限制本地脚本或不支持 WebGL，直接选择每组的三视图 MP4，或将 GLB 作为动画导入支持 glTF 2.0 的软件。每份 GLB 使用多个分段网格节点动画，未绑定到通用人体重定向骨架。</li></ol>
+</section>
+<section id="methods"><h2>为什么选择这套重建方法</h2>
+<h3>1　把两个机位对到同一次起落</h3>
+<p>两路原片约为 30 和 60 帧每秒，部分文件有不等间隔的时间戳。先用音频互相关找出大致时间差，再用杆端、片心和杆身移动速度修正，分别检查前后半组。以视角 1 为时间轴，为每个 30 Hz 输出时刻保留两条原片的帧号与真实时间。录制开始时差约从 −9 秒到 +24 秒，统一按帧号拼接会错配。</p>
+<h3>2　校准卧推架和变化中的镜头</h3>
+<p>从挂杆、立柱、调节螺栓、支架末端、杠铃片轮廓和场景线条估计焦距、畸变和两台相机的位置。对相似机位先匹配固定背景，再补偿每一段的相对偏移。第 1、2 组的视角 2 还用了随时间变化的相机姿态，利用地面、天花板和器械的光流估计不同深度上的移动。第 3–5 组以分段固定机位为主。</p>
+@@CAMERA_DRIFT@@
+<h3>3　同时追踪杆端、杠铃片和杆身</h3>
+<p>起初的圆形端面检测偶尔追到支架螺栓。第二轮加入真实杆端与一段套筒模板、前景变化、多个候选点和跨帧连续性。再通过暗色端面的椭圆边缘、远端片心和双手间的金属直线修正。两端在所有帧共享同一杆长，允许杠铃平移、左右高低和绕竖直方向转动。缺失时使用另一路证据和相邻帧。轴向自转及杆身弯曲没有求解。</p>
+@@DISC_COMPARISON@@
+<h3>4　根据每个人的握点和长度估计关节</h3>
+<p>对卧推区域运行 RTMW 全身关键点模型，约每 0.1 秒采样一次，按显示时间插值。杠铃跟踪接近 30 Hz。通过两路图像、卧推凳支撑面和身体比例估计肩、髋、膝、踝位置。沿杆身寻找握手位置，估计每组握距。将握点固定在杆身上，再用肢段长度、前臂可见轮廓和时间连续性约束拟合双臂。左右手分别求解，未强制两侧动作完全对称。</p>
+<p>每个人以前三组肩到握点最大伸展距离的第 98.5 百分位数取跨组中位数，再比较六种长度与前臂轮廓组合。第 4 号方案采用总长减 1 cm、上臂与肘到握点等长的模型参数。该划分包含手部距离，不能当作人体实测长度。左右肘夹角按肩、肘、腕三点计算，伸直约 180°。</p>
+</section>
+<section id="tests"><h2>方案比较和误差</h2>
+@@COMPARISON@@
+<p class="small">第一项用同步后的两路关键点直接三角化，并从腕沿前臂方向外推到握点。第二项已包括镜头运动补偿、刚性杠铃和基础人体约束。第三项再调整上肢参数并用前臂可见区域辅助。以上属于整套方案比较，各方法同时有多个差异。</p>
+@@TEST_RESULTS@@
+<div class="note"><strong>这些数字能说明什么</strong>人工参考点来自同一批视频的裁图，未作为关节坐标直接送入拟合。算法同时看过这些帧，模板、机位和遮挡也有人工调整，部分样本用于调参。被遮挡的肘点不计入评分。以上是画面贴合度检查，不能推广成陌生场景的误差保证，也不能把像素误差直接换成实际空间精度。</div>
+<h3>误差对同步与身体比例有多敏感</h3>
+@@SENSITIVITY@@
+<h3>交付检查</h3>
+@@FILE_CHECKS@@
+<div class="links"><a href="../数据/试验参数.csv" download>六种参数组合</a><a href="../数据/抽帧复核.csv" download>169 条参考点记录</a><a href="../数据/定稿后抽查.csv" download>定稿后 77 点</a><a href="复现资料.zip" download>算法与复现资料</a></div>
+</section>
+<section id="limits"><h2>读数和使用边界</h2>
+<p><strong>尺度与方向。</strong>没有现场标定板、实测杆长或动作捕捉真值。将杆长设为 2.20 m，绝对高度、行程、速度和握距均是近似值。若实际长度为 L 米，按 L / 2.20 做一阶比例修正。坐标采用米，X 正向为训练者右侧，Y 正向朝上，Z 正向朝头。原点在两侧挂钩中点正下方的估计地面。杠铃高度取杆心。</p>
+<p><strong>身体部位。</strong>杠铃和握点的可见证据较充分。肩、肘、骨盆及下肢受遮挡和透视影响。前两组的其中一个机位几乎沿杠铃轴拍摄。底部远侧肘部常被遮住。模型对脚的位置有较强稳定约束，头部、面容、手指、脚尖朝向、衣物和卧推架外形用于示意。模型表面可能轻微交叠或留缝，不适合据此判断触胸、压胸、脚跟离地、肩胛位置、腰背曲率或肌肉发力。</p>
+<p><strong>读数舍入。</strong>逐帧表为计算和核对保留了额外小数位。时间轴可逐帧操作，但并非每个时刻的人体关键点都来自一次独立识别。抛开原片，几度的左右差异和毫米级位移没有足够依据单独下结论。</p>
+<p><strong>文件。</strong>GLB 使用 30 Hz 时间采样，节点包含人体各段、握点、杠铃和卧推架。表中原片帧号和模型帧号都从 0 开始计，原片秒数以视频显示时间戳为准。每组逐帧表另附阶段、位置、角度、速度和需复核的区段。复现包包含本批已提取的数值观测和脚本，重跑人体检测和导出原片对照需要原视频。</p>
+</section>
+<footer><a href="../打开回放.html">返回三维回放</a>　<a href="播放器开源许可.txt">播放器开源许可</a></footer>
+</main>
+<script>
+const db=@@REPS@@,names=@@NAMES@@,q=id=>document.getElementById(id)
+const sel=q('choose'),canvas=q('paths')
+for(const [key,n] of Object.entries(names))sel.add(new Option(n.slice(0,2)+' · 第 '+n.slice(2)+' 组',key))
+let k='c1',index=4
+function draw(){
+ const unit=Math.min(devicePixelRatio||1,2),w=canvas.clientWidth,h=canvas.clientHeight
+ canvas.width=w*unit;canvas.height=h*unit
+ const c=canvas.getContext('2d');c.scale(unit,unit)
+ const left=w<400?36:51,right=w-18,T=35,low=h-49
+ const x=z=>left+(z+46)*(right-left)/56,y=h=>low-(h-60)*(low-T)/58
+ c.font='12px -apple-system, sans-serif';c.fillStyle='#506169'
+ for(let level=60;level<119;level+=10){let py=y(level);c.strokeStyle='#d5dedc';c.beginPath();c.moveTo(left,py);c.lineTo(right,py);c.stroke();c.textAlign='right';c.fillText(level,left-6,py+4)}
+ c.textAlign='center'
+ for(let z=-40;z<=10;z+=10){let xx=x(z);c.strokeStyle=z===0?'#91a3a0':'#d7dedc';c.beginPath();c.moveTo(xx,T);c.lineTo(xx,low);c.stroke();c.fillText(String(z),xx,low+17)}
+ c.textAlign='left';c.fillText('杠铃高度 (cm)',left,16)
+ c.fillText('脚侧',left,h-6);c.textAlign='right';c.fillText('头侧',right,h-6);c.textAlign='center';c.fillText('前后位置 (cm)',(right+left)/2,h-6)
+ const reps=db[k]
+ function plot(r,active){
+  c.lineWidth=active?2.7:1.45;c.strokeStyle=active?'#007d74':'#91a3a1aa';c.lineJoin='round';c.setLineDash(active?[]:[4,3]);c.beginPath()
+  r.side.forEach(([z,ht],i)=>i?c.lineTo(x(z),y(ht)):c.moveTo(x(z),y(ht)));c.stroke()
+ }
+ reps.forEach((r,i)=>{if(i!==index)plot(r,false)})
+ const r=reps[index];plot(r,true)
+ c.beginPath();c.arc(x(r.z),y(r.h),5,0,2*Math.PI);c.fillStyle='#007d74';c.fill();c.strokeStyle='white';c.lineWidth=1.3;c.stroke()
+}
+function select(i){
+ index=i;sel.value=k
+ const group=db[k],r=group[i]
+ q('currentTitle').textContent=names[k].slice(0,2)+' · 第 '+k[1]+' 组 · 第 '+r.num+' 次'
+ q('modelAt').href='../打开回放.html#'+k+'-'+r.num
+ q('insight').textContent='最低点位于视角 1 的 '+r.raw.toFixed(2)+' 秒，估计杠心高度 '+r.h.toFixed(1)+' cm。'
+ q('review').textContent=''
+ if(r.flags.length){const warn=document.createElement('div');warn.className='attention';warn.textContent=r.flags.join('。');q('review').append(warn)}
+ q('which').replaceChildren();q('repRows').replaceChildren()
+ group.forEach((z,idx)=>{
+  const b=document.createElement('button');b.textContent=idx+1;b.setAttribute('aria-pressed',idx===i);b.onclick=()=>select(idx);q('which').append(b)
+  const row=document.createElement('tr');if(idx===i)row.className='focus'
+  const head=document.createElement('td'),pick=b.cloneNode(true);pick.onclick=()=>select(idx);head.append(pick);row.append(head)
+  for(let v of [z.down.toFixed(2),z.up.toFixed(2),z.rom.toFixed(1),Math.round(z.angle[0]),Math.round(z.angle[1])]){let td=document.createElement('td');td.textContent=v;row.append(td)}
+  q('repRows').append(row)
+ })
+ draw()
+}
+sel.onchange=()=>{k=sel.value;select(0)}
+select(index);new ResizeObserver(draw).observe(canvas)
+</script>
+</body></html>

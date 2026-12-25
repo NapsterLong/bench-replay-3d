@@ -1,0 +1,21 @@
+{
+  "name": "web",
+  "version": "1.0.0",
+  "description": "Dual-view bench press animation, viewer and validators",
+  "scripts": {
+    "test": "cd .. && node web/validate.mjs",
+    "model": "cd .. && node web/model.mjs",
+    "build": "cd .. && sh web/build.sh"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "ISC",
+  "type": "commonjs",
+  "dependencies": {
+    "esbuild": "^0.25.12",
+    "gltf-validator": "^2.0.0-dev.3.10",
+    "lucide": "^0.468.0",
+    "three": "^0.180.0"
+  },
+  "private": true
+}
