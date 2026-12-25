@@ -1,0 +1,176 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="color-scheme" content="light">
+<meta name="referrer" content="no-referrer">
+<title>卧推复盘 · 肌群与动作</title>
+<style>/*STYLE*/</style>
+</head>
+<body>
+<header class="mast">
+ <div class="topline">
+  <div class="brand">
+   <svg class="mark" viewBox="0 0 38 38" aria-hidden="true"><rect x="0" y="0" width="38" height="38" rx="11" fill="#103d36"/><path d="M6 19h6l3-8 5 16 4-12 2 4h6" fill="none" stroke="#99ffd4" stroke-width="2.5" stroke-linejoin="round"/><path d="M6 14v10m26-10v10" fill="none" stroke="white" stroke-width="2.5" stroke-linecap="round"/></svg>
+   <h1>卧推复盘</h1><span class="brandnote">肌群与动作</span>
+  </div>
+  <div class="switches">
+   <div id="people" class="seg" aria-label="选择训练者"></div>
+   <label class="select"><select id="set" aria-label="选择训练组"></select><i data-icon="ChevronDown"></i></label>
+  </div>
+  <nav>
+   <button id="how" class="plain" title="评分依据"><i data-icon="BookOpen"></i><span>评分依据</span></button>
+   <button id="summary" class="soft"><i data-icon="ChartNoAxesCombined"></i><span>训练总览</span></button>
+   <button id="export" class="square" title="下载模型与评分" aria-label="下载模型与评分"><i data-icon="Download"></i></button>
+  </nav>
+ </div>
+</header>
+<main id="main">
+ <div class="strip">
+  <div class="stript"><b>选择次数</b><small id="setcount"></small></div>
+  <div id="reps" aria-label="本组每次评分"></div>
+  <button id="continuous" class="plain" aria-pressed="false"><i data-icon="ListVideo"></i><span>连播整组</span></button>
+ </div>
+ <div class="layout">
+  <article id="player">
+   <div id="viewport">
+    <div class="vtoolbar">
+     <div class="seg" id="mode">
+      <button data-mode="model" aria-pressed="true"><i data-icon="Box"></i>肌群</button>
+      <button data-mode="compare" aria-pressed="false">对照</button>
+      <button data-mode="film" aria-pressed="false">双机位</button>
+     </div>
+     <div class="vtools">
+      <label class="select darkglass"><select id="view" aria-label="三维观察视角">
+       <option value="close">上身近景</option><option value="body">完整全身</option>
+       <option value="top">正上方</option><option value="foot">脚端</option>
+       <option value="side">侧方</option><option value="rear">后侧</option>
+      </select><i data-icon="ChevronDown"></i></label>
+      <button id="reset" class="square darkglass" title="恢复当前视角" aria-label="恢复当前视角"><i data-icon="RotateCcw"></i></button>
+      <button id="options" class="square darkglass" title="显示选项" aria-label="显示选项" aria-expanded="false"><i data-icon="SlidersHorizontal"></i></button>
+      <button id="expand" class="square darkglass" title="放大回放" aria-label="放大回放"><i data-icon="Maximize"></i></button>
+     </div>
+    </div>
+    <div id="stagewrap" data-mode="model">
+     <div id="render"><canvas id="gl"></canvas><canvas id="leaders"></canvas></div>
+     <div id="filmwrap">
+      <div id="frame"><video id="video" muted playsinline preload="auto"></video><canvas id="sticks"></canvas>
+       <span id="cam1"></span><span id="cam2"></span>
+       <p id="vidError" hidden>未能解码原片。仍可回放模型。</p>
+      </div>
+      <label class="onfilm"><input type="checkbox" id="compareBones">叠加关节</label>
+     </div>
+     <div id="nogl" hidden>当前设备以彩色骨架显示</div>
+    </div>
+    <div id="config" hidden>
+     <label><input type="checkbox" id="muscles" checked>肌群表面</label>
+     <label><input type="checkbox" id="tags" checked>肌群名称</label>
+     <label><input type="checkbox" id="bones">关节骨架</label>
+     <label><input type="checkbox" id="trail">本次杠路</label>
+     <label><input type="checkbox" id="bar" checked>显示杠铃</label>
+     <label><input type="checkbox" id="plates" checked>显示杠片</label>
+     <label><input type="checkbox" id="soften" checked>近景淡化器械</label>
+     <label><input type="checkbox" id="rack" checked>卧推架</label>
+    </div>
+    <div class="vfoot">
+     <div class="legend"><span class="g">符合预期</span><span class="r">动作复核</span><span class="n">暂不判断</span></div>
+     <span id="guide"><i data-icon="Orbit"></i>拖动旋转 · 滚轮缩放</span>
+    </div>
+    <div id="busy">正在加载三维模型…</div>
+   </div>
+   <div class="transport">
+    <div class="ticker">
+     <strong id="phase"></strong><button id="event" class="plain"></button>
+     <button id="bottom" class="pill"><i data-icon="ArrowDownToLine"></i>最低点</button>
+     <button id="prevAlert" class="pill"><i data-icon="Crosshair"></i>复核帧</button>
+    </div>
+    <div class="curve" title="本次杠心高度随时间的变化，红色为复核区间。拖动定位。">
+     <canvas id="plot"></canvas>
+     <input type="range" id="seek" aria-label="同步时间轴" min="0" max="1" step="1" value="0">
+    </div>
+    <div class="controls">
+     <button id="play" class="square" aria-label="播放" title="空格播放或暂停"><i data-icon="Play"></i></button>
+     <button id="restart" class="plain" aria-label="从开头播放" title="从开头播放"><i data-icon="RotateCcw"></i></button>
+     <button id="back" class="plain" aria-label="上一帧" title="上一帧"><i data-icon="StepBack"></i></button>
+     <button id="next" class="plain" aria-label="下一帧" title="下一帧"><i data-icon="StepForward"></i></button>
+     <span id="time" class="nums"></span>
+     <label class="select"><select id="rate" aria-label="播放速度"><option value=".25">0.25×</option><option value=".5">0.5×</option><option value=".75">0.75×</option><option value="1" selected>1×</option><option value="1.5">1.5×</option></select><i data-icon="ChevronDown"></i></label>
+     <button id="repeat" class="square" aria-label="循环播放" title="循环播放" aria-pressed="true"><i data-icon="Repeat"></i></button>
+    </div>
+   </div>
+   <div class="readouts" id="readouts"></div>
+   <section id="traces" hidden>
+    <div class="traceHead"><b>本次外力矩变化</b><span>单位 N·m/kg</span><strong class="left">左</strong><strong class="right">右</strong></div>
+    <p class="smallcopy" id="angular"></p>
+    <div class="sparks"><canvas id="tracesPlot"></canvas><input type="range" min="0" max="1" value="0" id="sparkseek" aria-label="按外力矩曲线定位"></div>
+    <p class="smallcopy">三行纵轴独立缩放。空白处缺少可用读数，曲线只反映所选假设下的力矩分量。</p>
+   </section>
+  </article>
+  <aside>
+   <div class="scoreline">
+    <div class="dial" id="dial"><strong class="nums" id="score"></strong><span>/ 100</span></div>
+    <div class="scoreinfo"><div><h2 id="which">第 1 次</h2><span id="quality"></span></div><p id="band"></p></div>
+    <button class="plain" id="detail">明细<i data-icon="ChevronRight"></i></button>
+   </div>
+   <div class="tabs">
+    <button data-tab="coach" aria-pressed="true">动作点评</button>
+    <button data-tab="map" aria-pressed="false">肌群变化</button>
+    <button data-tab="plan" aria-pressed="false">长期建议</button>
+   </div>
+   <div class="panel" id="coach"></div>
+   <div class="panel" id="map" hidden>
+    <div class="mapIntro"><p id="match"></p><p id="phaseFunction"></p><small>点击肌群可单独显示，二次点击恢复全部。</small></div>
+    <div class="metricTitle"><span>外力矩分量 · N·m/kg</span><span>左侧</span><span>右侧</span></div>
+    <div id="musclelist"></div>
+    <div class="rowlabel">双手横向受力假设 <button id="hint" class="plain">如何理解</button></div>
+    <div class="seg" id="scenarios"><button data-sc="0" aria-pressed="true">仅竖直</button><button data-sc="1">向内 15%</button><button data-sc="2">向外 15%</button></div>
+    <p class="smallcopy" id="momentText"></p>
+   </div>
+   <div class="panel" id="plan" hidden></div>
+  </aside>
+ </div>
+ <div class="note"><i data-icon="Info"></i><span>颜色表示动作与目标肌群功能的对应情况，亮度参考关节外力矩。视频无法测出肌电、单块肌肉出力或诊断体态。</span><button id="more" class="plain">查看方法</button></div>
+ <section class="record">
+  <div class="sectiontitle"><div><h2>本组逐次记录</h2><p id="subsets"></p></div><button class="soft" id="exportcsv"><i data-icon="FileDown"></i>下载全部评分</button></div>
+  <div class="tablewrap" id="table"></div>
+ </section>
+</main>
+<dialog id="dialog">
+ <div class="dhead"><h2 id="dtitle"></h2><button class="square" id="close" aria-label="关闭"><i data-icon="X"></i></button></div>
+ <div id="dbody"></div>
+</dialog>
+<template id="methods">
+ <section class="guideText">
+  <h3>能从视频看出什么</h3>
+  <p>以平板杠铃卧推为参照。上臂在身体横断面内靠拢和伸肘，是推起时可核对的运动。胸大肌、三角肌前束与肱三头肌都可参与。下放时同样需要控制，绿色并不意味着此刻正在向心收缩。</p>
+  <p>绿色表明这个部位对应的动作没有触发复核规则。红色把动作偏差定位到相关区域，不等于这块肌肉发力错误。灰色表示未进入动作、遮挡、边界不稳或该项读数不可用。三维肌肉表面根据关节运动示意性变形。</p>
+  <h3>分数怎么计算</h3>
+  <p>这是用于本批训练复盘的自定义技术分，没有经过临床或运动表现验证。每项从满分线到零分线按直线递减，越界后截断。总分等于各有效项得分之和除以有效权重再乘 100，四舍五入。表中的线是复核选择，不是公认的训练或损伤阈值。</p>
+  <div id="methodTable"></div>
+  <p>同组中位数包括该次，主要评价重复性。同样的偏差若每次都出现，重复性也可能很高。行程、推起时间按本组关键帧计算，不能据此判定是否触胸、是否独立完成或有无伤病。速度不单独扣分。保护待核的部分分不纳入平均。结果不宜跨人排名。</p>
+  <h3>红色怎样出现</h3>
+  <p>对原模型、同步前后各 1 帧、臂长增减各 1 cm 共五种重建应用同一规则。五种都过复核线才标红。对有方向的事件，方向或侧别还须一致。杠身倾斜和横移需连续至少 5 帧，横移还要求同方向偏离本次中位至少 1.2 cm。最低点和推起末段附近的色块标示复核窗口。</p>
+  <p>上臂内收、行程、横移关联胸部区域。落点同时关联胸与肩前。伸肘、肘握关系和杠身水平关联上臂后侧。双侧标记表示整条杠的变化，未定位哪侧较弱。临界情况不判错。分数波动范围只覆盖上述扰动，不能当作统计置信区间。</p>
+  <h3>如何理解关节外力矩</h3>
+  <p>按整根杠铃总质量每 1 kg 归一化。假设静态均分重力，每手受竖直向下约 4.90 N 的力。用关节到握点的位移与假设受力做叉积，取肩绕身体纵轴、肩绕左右轴、肘绕屈伸轴的分量绝对值，分别配合胸、肩前、上臂后侧示意。肘轴取肩、肘、握点平面的法向。肘夹角超过 170° 或小于 10° 时省略该读数。</p>
+  <p>内外 15% 是在两手各加竖直力 15% 的横向分量，方向按杠对手的作用力。它是敏感性示例，与真实横向手力未知、两手不均分、器械加速度、上肢自重、共同收缩及保护者作用等情况有差别。色彩亮度按通道使用不同范围，只能沿同一通道观察变化，不表示肌肉分担百分比，切换假设不改变评分。</p>
+  <p>实际拍摄未记录肌电、手部受力和准确杠重。若需要验证肌肉活动，可在专业人员帮助下，同步录制肌电、器械受力与视频。两路视频也不能确诊圆肩、肩胛运动障碍或单侧无力。</p>
+  <h3>训练与安全</h3>
+  <p>开始前确认有适当保护。出现疼痛、明显失控或杠向颈面移动时应在保护下安全回架，停止这一组。反复疼痛、麻木、明显无力或活动受限时，先请运动医学或康复专业人员评估。</p>
+  <h3>研究与动作参考</h3>
+  <p>这些资料用于解释动作和测量限制，不为本工具的评分权重或阈值背书。点击后在浏览器打开外部资料。</p>
+  <ul>
+   <li><a href="https://www.nsca.com/contentassets/24f7e187e9aa4a588439c9612231c7fd/tsac-module-3.0--3.3.pdf#page=19" target="_blank" rel="noopener noreferrer">NSCA · 卧推动作、主要肌群与保护</a></li>
+   <li><a href="https://www.mdpi.com/1660-4601/17/19/7339" target="_blank" rel="noopener noreferrer">Rodríguez-Ridao 等，2020 · 卧推角度与三类肌群的肌电</a></li>
+   <li><a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC7862765/" target="_blank" rel="noopener noreferrer">Larsen 等，2021 · 握距、横向手力与关节力矩</a></li>
+   <li><a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC11224528/" target="_blank" rel="noopener noreferrer">Noteboom 等，2024 · 卧推技术与肩部负荷模型</a></li>
+   <li><a href="https://pubmed.ncbi.nlm.nih.gov/39069427/" target="_blank" rel="noopener noreferrer">CEDE 专家共识，2024 · 从肌电估计肌力的条件与局限</a></li>
+   <li><a href="https://orthoinfo.aaos.org/en/recovery/rotator-cuff-and-shoulder-conditioning-program/" target="_blank" rel="noopener noreferrer">AAOS · 运动中出现疼痛时的处理</a></li>
+  </ul>
+ </section>
+</template>
+<!--DATA-->
+<script>/*APP*/</script>
+</body>
+</html>

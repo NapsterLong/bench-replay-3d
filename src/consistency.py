@@ -15,7 +15,9 @@ def rep_bounds(t,S):
   marks.append(int(left+np.argmax(height[left:right])))
  marks.append(int(bot[-1]+np.argmax(height[bot[-1]:])))
  return np.array(list(zip(marks,bot,marks[1:])))
-def consistency(p):
+def consistency(p, return_poses=False):
+ # For the muscle analysis, retain all four re-fits without writing into the input cache.
+ variants=[]
  t,S,X=poseview(p,'release'); a=angles(X)
  ds=[];de=[]
  for dv in [-1/30,1/30]:
@@ -30,6 +32,7 @@ def consistency(p):
   root,Pel,tri=mkroot(p,D,t,s)
   arr,contact=arms(p,t,D,B,root,s,optical(p,D,t),parameters(p,4))
   A=angles(np.concatenate([arr,contact],axis=1))
+  if return_poses:variants.append((s,np.concatenate([arr,contact],axis=1)))
   ds.append(norm(s[:,:3]-S[:,:3]));de.append(np.abs(A-a))
  # fit lever-length sensitivity independent of timing
  dangle=[]
@@ -38,8 +41,10 @@ def consistency(p):
   root,Pel,tri=mkroot(p,D,t,S)
   lens=parameters(p,4);lens[:2]+=dd*.5
   arr,H=arms(p,t,D,B,root,S,optical(p,D,t),lens)
+  if return_poses:variants.append((S,np.concatenate([arr,H],axis=1)))
   A=angles(np.concatenate([arr,H],axis=1));dangle.append(np.abs(A-a))
  res=np.max(ds,axis=0)*1000;dif=np.max(de,axis=0);lensdif=np.max(dangle,axis=0)
+ if return_poses:return variants,(res,dif,lensdif)
  np.savez('cache/sensitivity'+p+'.npz',time_mm=res,angle=dif,arm=lensdif)
  print(p,'dt mm',np.percentile(res,[50,90,99]).round(1),'ang',np.percentile(dif,[50,90,99]).round(1),'arm',np.percentile(lensdif,[50,90,99]).round(1),flush=True)
 if __name__=='__main__':

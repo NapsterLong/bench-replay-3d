@@ -149,9 +149,23 @@ def verify():
     print(f"已逐字节核对 {len(files)} 个文件，全部与留档相同。")
 
 
+def muscles():
+    check_web()
+    step("muscle_build")
+
+
+def muscle_report():
+    step("muscle_report")
+
+
+def muscle_video():
+    check_web()
+    step("muscle_video")
+
+
 def main():
     parser = argparse.ArgumentParser(description="双机位卧推重建与本地发布工具")
-    parser.add_argument("command", choices=["check", "rebuild", "export", "evaluate", "verify", "media", "site", "step", "all"])
+    parser.add_argument("command", choices=["check", "muscles", "muscle-report", "muscle-video", "rebuild", "export", "evaluate", "verify", "media", "site", "step", "all"])
     parser.add_argument("args", nargs=argparse.REMAINDER, help="step 后为 src 中的脚本名和参数")
     a = parser.parse_args()
     check_paths()
@@ -162,11 +176,17 @@ def main():
         return
     if a.command == "step" and not a.args:
         parser.error("请给出处理步骤，例如 step probe。")
-    prepare()
+    if a.command in ("muscles", "muscle-report", "muscle-video"):
+        WORK.mkdir(exist_ok=True, parents=True)
+    else:
+        prepare()
     if a.command == "step":
         step(*a.args)
         return
-    plan = {"export": [export_models], "rebuild": [rebuild], "evaluate": [evaluate], "verify": [verify], "media": [attach_media], "site": [site],
+    plan = {"muscles": [muscles], "muscle-report": [muscle_report],
+            "muscle-video": [muscle_video], "export": [export_models],
+            "rebuild": [rebuild], "evaluate": [evaluate], "verify": [verify],
+            "media": [attach_media], "site": [site],
             "all": [rebuild, evaluate, verify, attach_media, site]}
     for fn in plan[a.command]:
         print(f"运行 {fn.__name__}，输出目录 {WORK}", flush=True)

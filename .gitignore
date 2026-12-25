@@ -86,3 +86,8 @@ venv/
 *.pfx
 *.secret
 *.env
+# Private offline muscle review packages
+/肌群分析/
+卧推肌群分析.html
+卧推逐次复盘.html
+卧推逐次复盘.pdf

@@ -60,6 +60,8 @@ class TestLayout(unittest.TestCase):
             "data/private.json", "运动.mp4", "weight.onnx", "result.glb",
             "trace.npz", "sets.csv", "snapshot.zip", "private.env", "output.mjpeg",
             "cache/steps.py", "交付/打开回放.html", "三维回放_无原片.html",
+            "卧推肌群分析.html", "卧推逐次复盘.html", "卧推逐次复盘.pdf",
+            "肌群分析/视频/example.mp4", "肌群分析/模型/example.glb",
             ".openai/hosting.json", "web/node_modules/example/data.js",
         ]
         run = subprocess.run(
