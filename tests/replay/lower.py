@@ -32,7 +32,7 @@ def check_sets(b, m, detail=True):
     if not base:
         c(p, "button[data-mode=compare]")
         sync(p)
-    c(p, "#compareBones")
+    toggle_overlay(p)
     assert "机位" in p.inner_text("#cam1")
     t = 0
     for k, meta in C[m]["sets"].items():
@@ -51,6 +51,7 @@ def check_sets(b, m, detail=True):
         for r in meta["reps"]:
             c(p, '[data-num="' + str(r["num"]) + '"]')
             sync(p)
+            check_overlay(p)
             assert int(p.locator("#seek").input_value()) == r["b"]
             assert p.locator("#score").inner_text() == str(r["score"]), k
             assert r["cue"] in p.locator("#coach").inner_text()
@@ -161,7 +162,7 @@ def small(b, m):
     if not base:
         c(p, "button[data-mode=compare]")
         sync(p)
-    c(p, "#compareBones")
+    toggle_overlay(p)
     capture(p, run + m + "mobilecompare")
     c(p, "button[data-mode=model]")
     for w in [

@@ -33,6 +33,32 @@ def sync(p):
     )
 
 
+def check_overlay(p, enabled=True):
+    """Check both camera halves. The checkbox alone cannot detect an empty overlay."""
+    assert p.is_checked("#compareBones") == enabled
+    assert p.is_visible("#sticks")
+    sides = p.locator("#sticks").evaluate("""canvas=>{
+        const copy=document.createElement("canvas")
+        const w=copy.width=canvas.width, h=copy.height=canvas.height
+        const ctx=copy.getContext("2d")
+        ctx.drawImage(canvas,0,0)
+        const rgba=ctx.getImageData(0,0,w,h).data
+        const counts=[0,0]
+        for(let i=0;i<w*h;i++){
+            if(rgba[4*i+3]>64)counts[i%w<w/2?0:1]++
+        }
+        return counts
+    }""")
+    assert (min(sides)>50 if enabled else max(sides)==0), sides
+
+
+def toggle_overlay(p):
+    p.uncheck("#compareBones")
+    check_overlay(p, False)
+    p.check("#compareBones")
+    check_overlay(p)
+
+
 def check_default(p, hosted=True):
     expected = "compare" if hosted else "model"
     assert p.get_attribute("#stagewrap", "data-mode") == expected
@@ -43,6 +69,7 @@ def check_default(p, hosted=True):
     if hosted:
         sync(p)
         assert p.locator("#video").is_visible() and not p.is_visible("#vidError")
+        check_overlay(p)
 
 
 def capture(p, f):

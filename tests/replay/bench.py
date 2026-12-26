@@ -15,6 +15,7 @@ with sync_playwright() as a:
     assert not p.locator("#nogl").is_visible()
     check_default(p)
     capture(p, "bench-home-" + sys.argv[2])
+    toggle_overlay(p)
     p.click('button[data-mode="model"]')
     assert p.is_visible("#render") and not p.is_visible("#filmwrap")
     p.click('button[data-mode="film"]')
@@ -37,6 +38,7 @@ with sync_playwright() as a:
         for r in m["reps"]:
             p.click('[data-num="' + str(r["num"]) + '"]')
             sync(p)
+            check_overlay(p)
             assert int(p.input_value("#seek")) == r["b"] and p.inner_text("#score") == str(r["score"])
             p.click("#prevAlert")
             sync(p)
