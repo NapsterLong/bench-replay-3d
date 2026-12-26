@@ -1,0 +1,72 @@
+/* Adapters for the hosted version of the local viewer. */
+:root {font-size:16px}
+h1{font-size:1.32rem}
+h2{font-size:1.15rem}
+h3,.infohead{font-size:1rem}
+#reps span,.note,.legend,.ticker,#event,#band,.stepLabel,small,
+.panel .footnote,#quality,.smallcopy,#map .smallcopy,#guide,.vfoot,.metricTitle,
+#cam1,#cam2,.quick button,.sectiontitle p,#dbody .howrow p,.summarygroup button small{font-size:.8125rem!important}
+#mode button,select,.darkglass select,.panel .infohead button,.plain,.soft,
+#continuous,.tabs button,.pill,#detail,table,#time,#people button,.readouts div,#scenarios button,.onfilm,.vtools select{font-size:.875rem}
+.point p,.panel p,.panel .point p{font-size:1rem;line-height:1.63}
+.infohead{font-weight:620}
+.dial span{font-size:.75rem}
+#scoreline[inert]+.tabs ~ .panel, #table[inert]{visibility:hidden}
+#dbody a.download{display:flex;text-decoration:none;color:var(--ink);white-space:normal;line-height:1.4;font-size:.95rem}
+#dbody a.download:hover{background:#daede5;color:var(--green)}
+#dbody .quick a{padding:6px 10px;border-radius:8px;border:1px solid #d1ded8;text-decoration:none;font-size:.91rem}
+#dbody .quick a:hover{background:#edf7f2}
+#vidError,#filmLoading{position:absolute;inset:0;display:grid;place-content:center;text-align:center;background:#122d28;color:white;padding:15px;font-size:.9rem;z-index:2}
+#retryFilm,.loadfailed button{background:white;color:var(--deep);margin:10px auto 0}
+#busy{padding:16px;text-align:center}
+#guide{pointer-events:none}
+#export{width:auto;padding:0 11px}
+#export span{font-size:.875rem}
+#player .legend{line-height:1.45}
+.mast .topline{gap:11px}
+#dbody .howrow{overflow-wrap:anywhere}
+.library{display:flex;align-items:center;gap:10px;flex-wrap:wrap;padding:2px 0 18px}
+.library a{font-size:.89rem;color:#2b5146;font-weight:540;gap:7px;text-decoration:none;background:white;padding:9px 13px;border-radius:9px;border:1px solid #d5e1dc}
+.library a:hover{border-color:var(--green);color:var(--green)}
+.library small{margin-left:auto}
+#guide{background:#f4faf8da}
+@media(max-width:1260px){.brandnote{display:none}}
+@media(max-width:1080px){#export span{display:none}#export{width:36px;padding:0} #how span{display:none}}
+@media(max-width:1000px){#mode button{font-size:.82rem} .vtools select{font-size:.83rem} #player .ticker{gap:4px}.readouts div{font-size:.8rem}.readouts b{font-size:.925rem}.point{margin-bottom:15px} #restart{display:none}}
+@media(min-width:826px) and (max-width:1025px){.panel{padding:16px}.scoreline{padding:15px 13px}.dial{width:63px;height:63px}.dial strong{font-size:1.68rem}.scoreinfo h2{font-size:1rem}.vtoolbar{left:8px;right:8px}.pill{padding:3px;font-size:.81rem}.controls{gap:4px}#viewport{height:clamp(400px,52vh,590px)}}
+@media(max-width:830px){.library{gap:7px}.library a{font-size:.84rem;padding:7px 9px}.library small{margin-left:0;width:100%}.library svg{width:16px}.mast .topline{gap:6px}}
+@media(max-width:660px){
+ .mast .topline{row-gap:9px}
+ .note span{font-size:.8rem}.note .plain{font-size:.8rem}
+ .brand h1{font-size:1.16rem}#people button{font-size:.875rem}
+ #mode button{padding-inline:6px;font-size:.8rem}
+ #mode button:first-child{padding-inline:8px}
+ #time,#event,.pill,#band{font-size:.75rem!important}
+ .readouts div{font-size:.75rem}
+ .controls{gap:2px}
+ #player .legend{gap:10px;font-size:.75rem!important}
+ .sectiontitle #exportcsv{font-size:.8125rem}
+ #dbody .quick a{font-size:.82rem}
+ #cam1,#cam2{font-size:.75rem!important}
+ #export{width:32px}
+ .layout{gap:12px}
+ #reps button{min-width:59px}
+}
+@media(max-width:390px){
+ #mode button,#mode button:first-child{padding-inline:5px;font-size:.78rem}
+ #expand{display:none}
+ .controls .plain{width:26px}
+ #rate{width:56px;padding-inline:3px 11px;font-size:.77rem}
+ #time{letter-spacing:-.4px}
+ #player .legend{gap:7px}
+ #player .legend span{gap:4px}
+ .vtools select{font-size:.775rem}
+ #summary{padding-inline:7px}
+ #how{padding-inline:2px}
+}
+@media(max-width:354px){#mode button,#mode button:first-child{padding-inline:4px}.vtools select{padding-inline:5px 15px;min-width:0}.vtools .select svg{right:2px} .ticker .pill{padding:2px 3px}.controls .plain{width:22px}}
+
+@media(max-width:1000px){#reps button:after{right:4px;top:4px;width:5px;height:5px}}
+#dbody .download span{flex:1;min-width:0}
+.library a:focus-visible{outline:3px solid #23ac86;outline-offset:2px}
+#player[aria-busy=true] .readouts,#player[aria-busy=true] .transport,#player[aria-busy=true] #traces{visibility:hidden}
