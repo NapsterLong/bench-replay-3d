@@ -1,6 +1,6 @@
 """Online and preview: validate all public download files and links from the training index."""
 
-from shared import O, T, C, launch, sync_playwright
+from shared import O, T, C, launch, sync_playwright, check_default
 from pathlib import Path
 from hashlib import sha256
 from urllib.parse import urljoin
@@ -68,6 +68,7 @@ def run(base):
         assert p.locator(".rep:visible").count() == 4
         p.locator(".rep:visible").first.click()
         p.wait_for_function('()=>document.querySelector("#busy")?.hidden')
+        check_default(p)
         assert p.url.endswith("#c1-5")
         p.click("#export")
         dest = p.locator('#dbody a[href$="review.html"]')
@@ -87,6 +88,7 @@ def run(base):
         assert p2.locator(".rep:visible").count() == 27
         p2.locator(".rep:visible").first.click()
         p2.wait_for_function('()=>document.querySelector("#busy")?.hidden')
+        check_default(p2)
         assert p2.url.endswith("#z1-1") and "罗马尼亚硬拉" in p2.title()
         assert not errors, errors
         browser.close()

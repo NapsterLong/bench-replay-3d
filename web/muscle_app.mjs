@@ -22,7 +22,7 @@ const C=load('catalog'), keys=Object.keys(C.sets), video=$('video'), dialog=$('d
 for(const el of all('[data-icon]'))el.replaceWith(icon(el.dataset.icon))
 const stage3d=stage()
 let key,meta,d,rep,f=0,token=0,playing=false,ready=false,loop=true,whole=false,scenario=0,solo=-1
-let mode='model',tab='coach',movie='',unavailable=false,t0=0,raf=0
+let mode=$('stagewrap').dataset.mode,tab='coach',movie='',unavailable=false,t0=0,raf=0
 const severity=['n','g','r'],states=['暂不判','符合','复核']
 const phaseName=()=>f<meta.reps[0].lo?'出杠':f>meta.reps.at(-1).hi?'回架':f===rep.b?'最低点':f===rep.lo||f===rep.hi?'高点':f<rep.b?'下放':'推起'
 const eventNames=()=>C.rules.filter((r,i)=>d.flags[f]&(1<<i)).map(r=>r.label)

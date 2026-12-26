@@ -33,6 +33,18 @@ def sync(p):
     )
 
 
+def check_default(p, hosted=True):
+    expected = "compare" if hosted else "model"
+    assert p.get_attribute("#stagewrap", "data-mode") == expected
+    chosen = p.locator('#mode button[aria-pressed="true"]')
+    assert chosen.count() == 1 and chosen.get_attribute("data-mode") == expected
+    assert p.locator("#render").is_visible()
+    assert p.locator("#filmwrap").is_visible() == hosted
+    if hosted:
+        sync(p)
+        assert p.locator("#video").is_visible() and not p.is_visible("#vidError")
+
+
 def capture(p, f):
     p.wait_for_timeout(210)
     p.screenshot(path=T / (f + ".png"), timeout=30000)

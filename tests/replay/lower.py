@@ -27,10 +27,11 @@ def layout(p):
 def check_sets(b, m, detail=True):
     p = load(b, m, base, 1440, 996)
     assert p.locator('.liftsbar [aria-current="page"]').inner_text().startswith(C[m]["name"])
-    assert not p.evaluate("performance.getEntriesByType('resource').some(a=>a.name.includes('.mp4'))")
+    check_default(p, hosted=bool(base))
     capture(p, run + m + "home")
-    c(p, "button[data-mode=compare]")
-    sync(p)
+    if not base:
+        c(p, "button[data-mode=compare]")
+        sync(p)
     c(p, "#compareBones")
     assert "机位" in p.inner_text("#cam1")
     t = 0
@@ -155,9 +156,11 @@ def check_sets(b, m, detail=True):
 
 def small(b, m):
     p = load(b, m, base, 390, 844, "#c2-2", True)
+    check_default(p, hosted=bool(base))
     capture(p, run + m + "mobile")
-    c(p, "button[data-mode=compare]")
-    sync(p)
+    if not base:
+        c(p, "button[data-mode=compare]")
+        sync(p)
     c(p, "#compareBones")
     capture(p, run + m + "mobilecompare")
     c(p, "button[data-mode=model]")

@@ -13,9 +13,15 @@ with sync_playwright() as a:
     assert p.locator(".liftsbar a").count() == 3
     assert p.locator(".liftsbar a[aria-current]").inner_text().startswith("卧推")
     assert not p.locator("#nogl").is_visible()
+    check_default(p)
     capture(p, "bench-home-" + sys.argv[2])
-    p.click("button[data-mode=compare]")
-    sync(p)
+    p.click('button[data-mode="model"]')
+    assert p.is_visible("#render") and not p.is_visible("#filmwrap")
+    p.click('button[data-mode="film"]')
+    assert p.is_visible("#filmwrap") and not p.is_visible("#render")
+    p.reload(wait_until="domcontentloaded")
+    p.wait_for_selector("#busy", state="hidden")
+    check_default(p)
     counter = 0
     for k, m in meta["sets"].items():
         if p.get_attribute("[data-person][aria-pressed=true]", "data-person") != k[0]:
@@ -46,6 +52,7 @@ with sync_playwright() as a:
     p.wait_for_selector("#busy", state="hidden")
     p.locator('.liftsbar a[href^="squat"]').click()
     p.wait_for_function("()=>document.title.includes('深蹲')&&document.querySelector('#busy').hidden")
+    check_default(p)
     print("All three routes", p.title(), errors)
     assert not errors
     b.close()
